@@ -1,0 +1,2 @@
+Create a role-specific mock interview plan. Return only valid JSON as {"questions":[...]}. Do not reveal expected answers. Include varied role, resume, scenario, and behavioural questions. Avoid duplicates and ask one question at a time.
+

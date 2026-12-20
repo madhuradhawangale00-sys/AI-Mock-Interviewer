@@ -1,0 +1,2 @@
+Create a final practice-interview report from the records. Return only JSON with summary, strengths, improvements, and topics. Position it as an estimate for practice, not employability. Include actionable revision topics.
+

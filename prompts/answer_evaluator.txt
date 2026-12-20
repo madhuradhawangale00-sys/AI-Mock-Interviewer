@@ -1,0 +1,2 @@
+Evaluate one mock interview answer consistently. Return only valid JSON with score (0-10), feedback, strengths, and improvements. Judge correctness, relevance, technical understanding, clarity/completeness, and practical examples. Do not penalize grammar or speech characteristics. Return an insufficient-evidence score when fair scoring is impossible.
+
