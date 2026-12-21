@@ -1,5 +1,6 @@
 import streamlit as st
 from database.database import initialize
+from services.auth_service import authenticate, create_user
 
 
 st.set_page_config(
@@ -271,7 +272,31 @@ with nav_right:
             st.session_state.pop("authenticated_user", None)
             st.rerun()
     else:
-        st.page_link("pages/7_Login.py", label="Login / Create account", use_container_width=True)
+        with st.popover("Login", use_container_width=True):
+            login_tab, signup_tab = st.tabs(["Log in", "Create account"])
+            with login_tab:
+                login_username = st.text_input("Username", key="login_username")
+                login_password = st.text_input(
+                    "Password", type="password", key="login_password"
+                )
+                if st.button("Log in", type="primary", key="login_submit", use_container_width=True):
+                    success, message = authenticate(login_username, login_password)
+                    if success:
+                        st.session_state["authenticated_user"] = message
+                        st.rerun()
+                    else:
+                        st.error(message)
+            with signup_tab:
+                signup_username = st.text_input("Choose a username", key="signup_username")
+                signup_password = st.text_input(
+                    "Choose a password", type="password", key="signup_password"
+                )
+                if st.button("Create account", key="signup_submit", use_container_width=True):
+                    success, message = create_user(signup_username, signup_password)
+                    if success:
+                        st.success(message)
+                    else:
+                        st.error(message)
 
 
 st.markdown('<div id="home" class="anchor"></div>', unsafe_allow_html=True)
@@ -288,9 +313,7 @@ with hero_left:
     hero_primary, hero_secondary = st.columns([1, 1], gap="small")
     with hero_primary:
         if st.button("Start Your Interview →", type="primary", key="hero_primary", use_container_width=True):
-            if st.session_state.get("authenticated_user"):
-                st.switch_page("pages/1_Candidate_Details.py")
-            st.switch_page("pages/7_Login.py")
+            st.switch_page("pages/1_Candidate_Details.py")
     with hero_secondary:
         st.markdown('<a class="secondary-link" href="#features" style="justify-content:center;width:100%;box-sizing:border-box;">Explore Features</a>', unsafe_allow_html=True)
 with hero_right:
@@ -405,9 +428,7 @@ with showcase_text:
     )
     if st.button("Start Text Interview", key="showcase_text"):
         st.session_state["interview_mode"] = "Text"
-        if st.session_state.get("authenticated_user"):
-            st.switch_page("pages/3_Mode_Selection.py")
-        st.switch_page("pages/7_Login.py")
+        st.switch_page("pages/3_Mode_Selection.py")
 with showcase_video:
     st.markdown(
         """
@@ -422,25 +443,7 @@ with showcase_video:
     )
     if st.button("Start Video Interview", key="showcase_video"):
         st.session_state["interview_mode"] = "Video"
-        if st.session_state.get("authenticated_user"):
-            st.switch_page("pages/3_Mode_Selection.py")
-        st.switch_page("pages/7_Login.py")
-
-
-st.markdown(
-    """
-    <section class="cta-section" style="margin-top:56px;">
-      <div class="section-kicker">No account needed</div>
-      <h2>Try the Demo</h2>
-      <p>Explore a short text-interview experience. Full resume analysis and interview reports require an account.</p>
-    </section>
-    """,
-    unsafe_allow_html=True,
-)
-demo_col, demo_spacer = st.columns([1, 2])
-with demo_col:
-    if st.button("Try Demo Interview", type="primary", use_container_width=True):
-        st.switch_page("pages/8_Demo.py")
+        st.switch_page("pages/3_Mode_Selection.py")
 
 
 st.markdown('<div id="about" class="anchor"></div>', unsafe_allow_html=True)
@@ -456,9 +459,7 @@ st.markdown(
 cta_left, cta_right = st.columns([1, 1])
 with cta_left:
     if st.button("Go to Dashboard →", type="primary", key="cta_dashboard"):
-        if st.session_state.get("authenticated_user"):
-            st.switch_page("pages/1_Candidate_Details.py")
-        st.switch_page("pages/7_Login.py")
+        st.switch_page("pages/1_Candidate_Details.py")
 
 
 st.markdown(
