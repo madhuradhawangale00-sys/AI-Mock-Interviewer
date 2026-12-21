@@ -1,9 +1,14 @@
 import streamlit as st
 import streamlit.components.v1 as components
+st.set_page_config(page_title="Video Interview", page_icon="🎥")
+from services.auth_guard import require_login
+
+require_login()
+from app_theme import apply_theme
 from config.settings import BEYOND_PRESENCE_AGENT_ID
 from services.video_service import connection_status, list_agents, video_available
 
-st.set_page_config(page_title="Video Interview", page_icon="🎥")
+apply_theme("Video Interview")
 st.title("Video Interview")
 
 st.info(connection_status())

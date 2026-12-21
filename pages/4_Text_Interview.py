@@ -1,9 +1,14 @@
 import time
 import streamlit as st
+st.set_page_config(page_title="Text Interview", page_icon="💬")
+from services.auth_guard import require_login
+
+require_login()
+from app_theme import apply_theme
 from services.question_generator import generate_questions
 from services.answer_evaluator import evaluate_answer
 
-st.set_page_config(page_title="Text Interview", page_icon="💬")
+apply_theme("Text Interview")
 st.title("Text Interview")
 
 if not st.session_state.get("resume_analysis"):

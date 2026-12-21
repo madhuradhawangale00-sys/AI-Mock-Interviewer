@@ -1,6 +1,10 @@
 import streamlit as st
+from app_theme import apply_theme
+from services.auth_guard import require_login
 
 st.set_page_config(page_title="Candidate Details", page_icon="👤")
+apply_theme("Candidate Details")
+require_login()
 st.title("Candidate Details")
 
 suggestions = ["Python Developer", "Java Developer", "Data Analyst", "Full Stack Developer",

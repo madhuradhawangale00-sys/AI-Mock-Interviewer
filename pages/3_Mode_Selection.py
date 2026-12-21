@@ -1,7 +1,12 @@
 import streamlit as st
+st.set_page_config(page_title="Mode Selection", page_icon="🎯")
+from services.auth_guard import require_login
+
+require_login()
+from app_theme import apply_theme
 from services.video_service import video_available
 
-st.set_page_config(page_title="Mode Selection", page_icon="🎯")
+apply_theme("Interview Mode")
 st.title("Choose Interview Mode")
 
 text_col, video_col = st.columns(2)

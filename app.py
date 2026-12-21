@@ -1,5 +1,6 @@
 import streamlit as st
 from database.database import initialize
+from services.auth_service import authenticate, create_user
 
 
 st.set_page_config(
@@ -265,9 +266,37 @@ with nav_center:
         unsafe_allow_html=True,
     )
 with nav_right:
-    st.markdown('<div class="landing-nav" style="margin:0;position:relative;top:0;height:68px;border:none;box-shadow:none;background:transparent;"></div>', unsafe_allow_html=True)
-    if st.button("Get Started", type="primary", key="nav_get_started", use_container_width=True):
-        st.switch_page("pages/1_Candidate_Details.py")
+    if st.session_state.get("authenticated_user"):
+        st.caption(f"Signed in as {st.session_state['authenticated_user']}")
+        if st.button("Log out", key="nav_logout", use_container_width=True):
+            st.session_state.pop("authenticated_user", None)
+            st.rerun()
+    else:
+        with st.popover("Login", use_container_width=True):
+            login_tab, signup_tab = st.tabs(["Log in", "Create account"])
+            with login_tab:
+                login_username = st.text_input("Username", key="login_username")
+                login_password = st.text_input(
+                    "Password", type="password", key="login_password"
+                )
+                if st.button("Log in", type="primary", key="login_submit", use_container_width=True):
+                    success, message = authenticate(login_username, login_password)
+                    if success:
+                        st.session_state["authenticated_user"] = message
+                        st.rerun()
+                    else:
+                        st.error(message)
+            with signup_tab:
+                signup_username = st.text_input("Choose a username", key="signup_username")
+                signup_password = st.text_input(
+                    "Choose a password", type="password", key="signup_password"
+                )
+                if st.button("Create account", key="signup_submit", use_container_width=True):
+                    success, message = create_user(signup_username, signup_password)
+                    if success:
+                        st.success(message)
+                    else:
+                        st.error(message)
 
 
 st.markdown('<div id="home" class="anchor"></div>', unsafe_allow_html=True)

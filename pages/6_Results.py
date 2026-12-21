@@ -1,9 +1,14 @@
 import time
 import streamlit as st
+st.set_page_config(page_title="Results", page_icon="📊")
+from services.auth_guard import require_login
+
+require_login()
+from app_theme import apply_theme
 from services.scoring_service import final_score
 from services.report_service import generate_summary
 
-st.set_page_config(page_title="Results", page_icon="📊")
+apply_theme("Performance Report")
 st.title("Interview Results")
 
 records = st.session_state.get("answer_records", [])

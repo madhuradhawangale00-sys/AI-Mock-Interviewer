@@ -1,9 +1,14 @@
 import streamlit as st
+st.set_page_config(page_title="Resume Analysis", page_icon="📄")
+from services.auth_guard import require_login
+
+require_login()
+from app_theme import apply_theme
 from config.settings import MAX_UPLOAD_MB
 from services.resume_service import extract_text, ResumeValidationError
 from services.resume_analyzer import analyze_resume
 
-st.set_page_config(page_title="Resume Analysis", page_icon="📄")
+apply_theme("Resume Analysis")
 st.title("Resume Upload")
 
 if not st.session_state.get("candidate_name") or not st.session_state.get("target_role"):
