@@ -89,6 +89,25 @@ div[data-testid="stButton"] > button[kind="primary"]:hover {
   background:var(--accent-hover); border-color:var(--accent-hover); color:white;
 }
 
+/* Keep popover triggers aligned with the landing-page accent. */
+[data-testid="stPopover"] > button,
+[data-testid="stPopoverButton"] {
+  height:42px;
+  border-radius:9px;
+  border:1px solid var(--accent) !important;
+  background:var(--accent) !important;
+  color:white !important;
+  font-family:"DM Sans",sans-serif;
+  font-weight:700;
+  box-shadow:0 8px 18px rgba(99,91,255,.22);
+}
+[data-testid="stPopover"] > button:hover,
+[data-testid="stPopoverButton"]:hover {
+  border-color:var(--accent-hover) !important;
+  background:var(--accent-hover) !important;
+  color:white !important;
+}
+
 .hero {
   display:grid; grid-template-columns:1.02fr .98fr; gap:68px;
   align-items:center; min-height:610px; padding:58px 0 74px;
@@ -456,10 +475,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-cta_left, cta_right = st.columns([1, 1])
-with cta_left:
-    if st.button("Go to Dashboard →", type="primary", key="cta_dashboard"):
-        st.switch_page("pages/1_Candidate_Details.py")
 
 
 st.markdown(
